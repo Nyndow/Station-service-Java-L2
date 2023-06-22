@@ -44,6 +44,22 @@ public class ClientController {
         return null;
     }
 
+    public boolean verifyExistance(String numClient) {
+        try (Connection connection = Connexion.getConnection()) {
+            String query = "SELECT  nomClient FROM client WHERE numClient = ? ";
+            PreparedStatement statement = connection.prepareStatement(query);
+            statement.setString(1, numClient);
+            ResultSet resultSet = statement.executeQuery();
+
+            if (resultSet.next()) {
+                return true;
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        return false;
+    }
+
     public void updateClient(String numClient, String nomClient) {
         try (Connection connection = Connexion.getConnection()) {
             String query = "UPDATE client SET nomClient = ? WHERE numClient = ?";

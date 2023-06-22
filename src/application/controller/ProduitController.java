@@ -40,7 +40,7 @@ public class ProduitController {
                 Long stock = resultSet.getLong("stock");
                 Long prix = resultSet.getLong("prix");
 
-                Produit produit = new Produit(numProduit,design, prix, stock);
+                Produit produit = new Produit(numProduit,design, stock , prix);
                 produitList.add(produit);
             }
             return produitList;
