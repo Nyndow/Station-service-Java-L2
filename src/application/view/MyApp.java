@@ -1,46 +1,67 @@
 package application.view;
 
+import application.Histogram;
 import javafx.application.Application;
 import javafx.geometry.Insets;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
-import javafx.scene.layout.HBox;
-import javafx.scene.layout.Priority;
-import javafx.scene.layout.VBox;
+import javafx.scene.input.KeyCode;
+import javafx.scene.input.KeyEvent;
+import javafx.scene.layout.*;
+import javafx.scene.paint.Color;
 import javafx.stage.Stage;
+import javafx.stage.WindowEvent;
 
 public class MyApp extends Application {
     private VBox rightSection;
+    private VBox lastSection;
+    private Stage primaryStage;
 
     @Override
     public void start(Stage primaryStage) {
+        this.primaryStage = primaryStage;
         primaryStage.setTitle("Logiciel de gestion");
 
         // Top section (10%)
         Label titleLabel = new Label("Gas Station");
 
+        // Add white border to the topSection
+        BorderPane topSection = new BorderPane(titleLabel);
+        topSection.setBorder(new Border(new BorderStroke(Color.WHITE, BorderStrokeStyle.SOLID, CornerRadii.EMPTY, BorderWidths.DEFAULT)));
+
         // Left section (20%)
         Button CRUDButton = new Button("CRUD");
-        Button HISTOButton = new Button("Histogramme");
         Button shopButton = new Button("Shop");
 
-        VBox navBar = new VBox(CRUDButton, HISTOButton, shopButton);
+        VBox navBar = new VBox();
         navBar.setSpacing(10);
+        navBar.getChildren().addAll(CRUDButton, shopButton);
 
         // Right section
         rightSection = new VBox();
         Label contentLabel = new Label("Content will be displayed here");
+        rightSection.setBorder(new Border(new BorderStroke(Color.WHITE, BorderStrokeStyle.SOLID, CornerRadii.EMPTY, BorderWidths.DEFAULT)));
         rightSection.getChildren().add(contentLabel);
 
-        // Divide vertical sections equally using layout containers
-        HBox topSection = new HBox(titleLabel);
+        // Last section with black background and border
+        lastSection = new VBox();
+        //lastSection.setBackground(new Background(new BackgroundFill(Color.BLACK, CornerRadii.EMPTY, Insets.EMPTY)));
+        lastSection.setBorder(new Border(new BorderStroke(Color.WHITE, BorderStrokeStyle.SOLID, CornerRadii.EMPTY, BorderWidths.DEFAULT)));
+
+        // Add the histogram to the lastSection
+        Histogram histogram = new Histogram();
+        VBox histogramContent = histogram.getContent();
+        lastSection.getChildren().setAll(histogramContent);
+
+        // Divide vertical sections using layout containers
         VBox leftSection = new VBox(navBar);
+        leftSection.setBorder(new Border(new BorderStroke(Color.WHITE, BorderStrokeStyle.SOLID, CornerRadii.EMPTY, BorderWidths.DEFAULT)));
 
         // Set vertical section proportions
-        HBox.setHgrow(topSection, Priority.ALWAYS);
         VBox.setVgrow(leftSection, Priority.ALWAYS);
         VBox.setVgrow(rightSection, Priority.ALWAYS);
+        VBox.setVgrow(lastSection, Priority.ALWAYS);
 
         // Outer split pane for top and bottom sections
         VBox searchPane = new VBox(10);
@@ -51,11 +72,27 @@ public class MyApp extends Application {
         addPane.setPadding(new Insets(10));
         addPane.getChildren().addAll(leftSection);
 
-        HBox bottomPane = new HBox(10);
-        bottomPane.getChildren().addAll(addPane, rightSection);
+        GridPane bottomPane = new GridPane();
+        ColumnConstraints column1 = new ColumnConstraints();
+        column1.setHgrow(Priority.ALWAYS);
+        ColumnConstraints column2 = new ColumnConstraints();
+        column2.setHgrow(Priority.ALWAYS);
+        bottomPane.getColumnConstraints().addAll(column1, column2);
+        bottomPane.add(addPane, 0, 0);
+        bottomPane.add(rightSection, 1, 0);
+        bottomPane.add(lastSection, 2, 0);
+
+        VBox.setVgrow(bottomPane, Priority.ALWAYS);
 
         VBox rootPane = new VBox(10);
         rootPane.getChildren().addAll(searchPane, bottomPane);
+
+        // Set button widths to match leftSection
+        double leftSectionWidth = leftSection.getWidth();
+        CRUDButton.setMinWidth(leftSectionWidth);
+        CRUDButton.setMaxWidth(Double.MAX_VALUE);
+        shopButton.setMinWidth(leftSectionWidth);
+        shopButton.setMaxWidth(Double.MAX_VALUE);
 
         // Set action event for HomeButton
         CRUDButton.setOnAction(event -> {
@@ -68,29 +105,7 @@ public class MyApp extends Application {
             // Get the content of the Home class
             VBox homeContent = home.getContent();
 
-            // Set VBox to expand vertically and fill the rightSection
-            //VBox.setVgrow(homeContent, Priority.ALWAYS);
-
             // Add the content to the rightSection
-            //rightSection.getChildren().add(homeContent);
-            rightSection.getChildren().setAll(homeContent);
-        });
-
-        HISTOButton.setOnAction(event -> {
-            // Clear the current content of the rightSection
-            rightSection.getChildren().clear();
-
-            // Create an instance of the Home class
-            Histogram home = new Histogram();
-
-            // Get the content of the Home class
-            VBox homeContent = home.getContent();
-
-            // Set VBox to expand vertically and fill the rightSection
-            //VBox.setVgrow(homeContent, Priority.ALWAYS);
-
-            // Add the content to the rightSection
-            //rightSection.getChildren().add(homeContent);
             rightSection.getChildren().setAll(homeContent);
         });
 
@@ -108,14 +123,31 @@ public class MyApp extends Application {
             rightSection.getChildren().setAll(gasShopContent);
         });
 
-        Scene scene = new Scene(rootPane, 800, 600);
+        Scene scene = new Scene(rootPane);
         primaryStage.setScene(scene);
+        primaryStage.setFullScreen(true);
         primaryStage.show();
+
+        // Listen for fullscreen property changes
+        primaryStage.fullScreenProperty().addListener((observable, oldValue, newValue) -> {
+            if (!newValue) {
+                primaryStage.setMaximized(true);
+            }
+        });
+
+        // Listen for Escape key press to exit fullscreen
+        scene.addEventHandler(KeyEvent.KEY_PRESSED, event -> {
+            if (event.getCode() == KeyCode.ESCAPE) {
+                primaryStage.setFullScreen(false);
+            }
+        });
+
+        // Handle window close request to exit fullscreen and maximize
+        primaryStage.setOnCloseRequest((WindowEvent event) -> {
+            primaryStage.setFullScreen(false);
+            primaryStage.setMaximized(true);
+        });
     }
-
-
-
-
 
     public static void main(String[] args) {
         launch(args);

@@ -8,10 +8,10 @@ public class Produit {
     private Long Stock;
     private Long PrixProduit;
 
-    public Produit(String Designation, Long Stock, Long PrixProduit) {
+    public Produit(String Designation, Long PrixProduit) {
         this.id = automaID.idAutoma("numProduit", "produit",  "P");
         this.Designation = Designation;
-        this.Stock = Stock;
+        this.Stock = 0L;
         this.PrixProduit = PrixProduit;
     }
 

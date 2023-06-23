@@ -118,8 +118,6 @@ public class ProduitView extends Application {
                 previousButton,
                 new Label("Designation:"),
                 DesignationField,
-                new Label("Stock:"),
-                StockField,
                 new Label("Prix:"),
                 PrixProduitField,
                 addButton
@@ -165,15 +163,14 @@ public class ProduitView extends Application {
 
     private void addPerson() {
         String designation = DesignationField.getText();
-        String stockText = StockField.getText();
+        //String stockText = StockField.getText();
         String prixProduitText = PrixProduitField.getText();
 
-        if (isString(designation) && isLong(stockText) && isLong(prixProduitText)) {
-            Long stock = Long.parseLong(stockText);
+        if (isString(designation) && isLong(prixProduitText)) {
             Long prixProduit = Long.parseLong(prixProduitText);
 
-            Produit Produit = new Produit(designation, stock, prixProduit);
-            produitController.createProduit(Produit.getId(), designation , stock,prixProduit);
+            Produit Produit = new Produit(designation, prixProduit);
+            produitController.createProduit(Produit.getId(), designation , Produit.getStock(),prixProduit);
             ProduitList.add(Produit);
 
             DesignationField.clear();
@@ -181,8 +178,6 @@ public class ProduitView extends Application {
             PrixProduitField.clear();
         } else if (!isString(designation)) {
             showErrorPopUp("Invalid input", "Designation obligatoirement de type String");
-        } else if ((!isLong(stockText) && !isLong(prixProduitText)) || (!isLong(stockText) || !isLong(prixProduitText))) {
-            showErrorPopUp("Invalid input", "Stock et Prix ne sont pas des chiffres/nombres");
         }
     }
 
