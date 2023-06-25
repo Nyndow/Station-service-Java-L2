@@ -1,16 +1,12 @@
-package application;
+package application.view;
 
-import javafx.application.Application;
 import javafx.collections.FXCollections;
-import javafx.collections.ObservableList;
 import javafx.geometry.Insets;
-import javafx.scene.Scene;
 import javafx.scene.chart.BarChart;
 import javafx.scene.chart.CategoryAxis;
 import javafx.scene.chart.NumberAxis;
 import javafx.scene.chart.XYChart;
 import javafx.scene.layout.VBox;
-import javafx.stage.Stage;
 import javafx.scene.layout.HBox;
 import java.time.LocalDate;
 
@@ -20,8 +16,7 @@ public class Histogram {
     public VBox getContent() {
         // Create the x-axis (months)
         CategoryAxis xAxis = new CategoryAxis();
-        xAxis.setCategories(FXCollections.observableArrayList(
-                "Month 1", "Month 2", "Month 3", "Month 4", "Month 5"));
+        xAxis.setCategories(FXCollections.observableArrayList("Month 1", "Month 2", "Month 3", "Month 4", "Month 5"));
 
         // Create the y-axis (amount of money)
         NumberAxis yAxis = new NumberAxis();

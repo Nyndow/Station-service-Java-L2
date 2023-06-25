@@ -15,9 +15,7 @@ import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.Map;
+import java.util.*;
 
 public class GasShop {
     private Map<String, GasProduct> gasProducts = new HashMap<>(); // Map to store gas products
@@ -110,8 +108,7 @@ public class GasShop {
         // Create a text field for client name input
         TextField clientNameField = new TextField();
         clientNameField.setPromptText("Enter client name");
-
-
+        clientNameField.setVisible(false);
 
         // Create the final Confirm button
         Button finalConfirmButton = new Button("Final Confirm");
@@ -119,6 +116,20 @@ public class GasShop {
         finalConfirmButton.setOnAction(event -> {
             String CIN = CINField.getText();
             String clientName = clientNameField.getText();
+
+            // Check if CIN is registered
+            boolean isRegistered = checkIfCINIsRegistered(CIN);
+
+            if (!isRegistered) {
+                // CIN is not registered, prompt for client name
+                clientNameField.setVisible(true);
+                finalConfirmButton.setVisible(true);
+            }
+            else {
+                clientNameField.setVisible(false);
+                finalConfirmButton.setVisible(true);
+            }
+
             Map<String, Float> purchasedQuantities = new HashMap<>();
 
             // Iterate over the gas products and collect the purchased quantities
@@ -127,7 +138,7 @@ public class GasShop {
                 purchasedQuantities.put(gasProduct, purchasedQuantity);
             }
 
-            // Perform further processing or storage of the purchased quantities and client name
+            // Perform further processing or storage of the purchased quantities and client information
             System.out.println("Client Name: " + clientName);
             System.out.println("Client CIN: " + CIN);
             System.out.println("Purchased Quantities:");
@@ -135,13 +146,36 @@ public class GasShop {
                 float quantity = purchasedQuantities.get(gasProduct);
                 System.out.println(gasProduct + ": " + quantity);
             }
+
+            // Register the purchase
+            registerPurchase(CIN, clientName, purchasedQuantities);
         });
+
 
         // Add the controls to the layout container
         root.getChildren().addAll(gasProductChoiceBox, availableQuantityLabel, selectedQuantityLabel, quantityGridPane,
-                new HBox(confirmButton, deleteButton),CINField, clientNameField, finalConfirmButton);
+                new HBox(confirmButton, deleteButton), CINField, clientNameField, finalConfirmButton);
 
         return root;
+    }
+
+    private boolean checkIfCINIsRegistered(String CIN) {
+        return clientController.verifyExistance(CIN);
+    }
+
+    private void registerPurchase(String CIN, String clientName, Map<String, Float> purchasedQuantities) {
+        // Example implementation to register the purchase
+        // Replace this with your actual logic for registering the purchase in your data or performing further processing
+
+        // Print the purchase details
+        System.out.println("Purchase registered:");
+        System.out.println("Client Name: " + clientName);
+        System.out.println("Client CIN: " + CIN);
+        System.out.println("Purchased Quantities:");
+        for (String gasProduct : purchasedQuantities.keySet()) {
+            float quantity = purchasedQuantities.get(gasProduct);
+            System.out.println(gasProduct + ": " + quantity);
+        }
     }
 
     private void initializeGasProducts() {

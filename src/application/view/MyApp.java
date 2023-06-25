@@ -1,6 +1,6 @@
-package application.view;
+package application;
 
-import application.Histogram;
+import application.view.*;
 import javafx.application.Application;
 import javafx.geometry.Insets;
 import javafx.scene.Scene;
@@ -33,10 +33,11 @@ public class MyApp extends Application {
         // Left section (20%)
         Button CRUDButton = new Button("CRUD");
         Button shopButton = new Button("Shop");
+        Button ServiceShopButton = new Button("ServiceShop");
 
         VBox navBar = new VBox();
         navBar.setSpacing(10);
-        navBar.getChildren().addAll(CRUDButton, shopButton);
+        navBar.getChildren().addAll(CRUDButton, shopButton ,ServiceShopButton );
 
         // Right section
         rightSection = new VBox();
@@ -54,6 +55,22 @@ public class MyApp extends Application {
         VBox histogramContent = histogram.getContent();
         lastSection.getChildren().setAll(histogramContent);
 
+        // New section (25%)
+        // New section (25%)
+        VBox footerSection = new VBox();
+        footerSection.setBorder(new Border(new BorderStroke(Color.WHITE, BorderStrokeStyle.SOLID, CornerRadii.EMPTY, BorderWidths.DEFAULT)));
+        footerSection.setPadding(new Insets(10));
+
+        // Create an instance of the Ranking class
+        Ranking ranking = new Ranking();
+
+        // Get the content of the Ranking class
+        VBox rankingContent = ranking.getContent();
+
+        // Add the content to the footerSection
+        footerSection.getChildren().setAll(rankingContent);
+
+
         // Divide vertical sections using layout containers
         VBox leftSection = new VBox(navBar);
         leftSection.setBorder(new Border(new BorderStroke(Color.WHITE, BorderStrokeStyle.SOLID, CornerRadii.EMPTY, BorderWidths.DEFAULT)));
@@ -62,6 +79,7 @@ public class MyApp extends Application {
         VBox.setVgrow(leftSection, Priority.ALWAYS);
         VBox.setVgrow(rightSection, Priority.ALWAYS);
         VBox.setVgrow(lastSection, Priority.ALWAYS);
+        VBox.setVgrow(footerSection, Priority.ALWAYS);
 
         // Outer split pane for top and bottom sections
         VBox searchPane = new VBox(10);
@@ -81,6 +99,7 @@ public class MyApp extends Application {
         bottomPane.add(addPane, 0, 0);
         bottomPane.add(rightSection, 1, 0);
         bottomPane.add(lastSection, 2, 0);
+        bottomPane.add(footerSection, 0, 1, 3, 1); // Add footerSection spanning all columns
 
         VBox.setVgrow(bottomPane, Priority.ALWAYS);
 
@@ -93,6 +112,8 @@ public class MyApp extends Application {
         CRUDButton.setMaxWidth(Double.MAX_VALUE);
         shopButton.setMinWidth(leftSectionWidth);
         shopButton.setMaxWidth(Double.MAX_VALUE);
+        ServiceShopButton.setMinWidth(leftSectionWidth);
+        ServiceShopButton.setMaxWidth(Double.MAX_VALUE);
 
         // Set action event for HomeButton
         CRUDButton.setOnAction(event -> {
@@ -121,6 +142,20 @@ public class MyApp extends Application {
 
             // Add the content to the rightSection
             rightSection.getChildren().setAll(gasShopContent);
+        });
+
+        ServiceShopButton.setOnAction(event -> {
+            // Clear the current content of the rightSection
+            rightSection.getChildren().clear();
+
+            // Create an instance of the GasShop class
+            ServiceShop ServiceShop = new ServiceShop();
+
+            // Get the content of the GasShop class
+            VBox ServiceShopContent = ServiceShop.getContent();
+
+            // Add the content to the rightSection
+            rightSection.getChildren().setAll(ServiceShopContent);
         });
 
         Scene scene = new Scene(rootPane);
