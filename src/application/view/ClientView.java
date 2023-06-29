@@ -137,12 +137,8 @@ public class ClientView extends Application {
 
     private void searchClients() {
         String searchText = searchField.getText().toLowerCase();
-        ObservableList<Client> filteredList = FXCollections.observableArrayList();
-        for (Client client : clientList) {
-            if (client.getNomClient().toLowerCase().contains(searchText)) {
-                filteredList.add(client);
-            }
-        }
+        ArrayList <Client> test = clientController.RechercheClient(searchText);
+        ObservableList<Client> filteredList = FXCollections.observableArrayList(test);
         tableView.setItems(filteredList);
     }
 

@@ -102,7 +102,7 @@ public class ClientController {
     }
     public ArrayList<Client> RechercheClient(String nomClient) {
         try (Connection connection = Connexion.getConnection()) {
-            String query1 = "SELECT * FROM client WHERE nomClient LIKE ?";
+            String query1 = "SELECT * FROM client WHERE numClient LIKE ?";
             PreparedStatement statement1 = connection.prepareStatement(query1);
             statement1.setString(1, "%" + nomClient + "%");
             ResultSet resultSet = statement1.executeQuery();
@@ -114,6 +114,7 @@ public class ClientController {
                 String id = resultSet.getString("numClient");
 
                 Client clientTrouve = new Client(id, nom);
+                clientsTrouve.add(clientTrouve);
             }
             return clientsTrouve;
         } catch (SQLException e) {
