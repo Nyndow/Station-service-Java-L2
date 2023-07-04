@@ -1,7 +1,11 @@
 package application.view;
 
+import application.controller.ClientController;
 import application.controller.ServiceController;
+import application.model.Service;
 import javafx.application.Application;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.control.Button;
@@ -20,14 +24,10 @@ public class ServiceShop {
     private VBox content;
 
     private ServiceController serviceController = new ServiceController();
-
-    private String[] services = {
-            "Service 1",
-            "Service 2",
-            "Service 3",
-            "Service 4",
-            "Service 5"
-    };
+    private ClientController clientController = new ClientController();
+    private ArrayList<Service> serviceTest = serviceController.readService();
+    private String[] services = new String[serviceTest.size()];
+    //private ObservableList<Service> serviceList = FXCollections.observableArrayList(serviceTest);
     private VBox layout;
 
     private StackPane serviceDisplayPane;
@@ -41,6 +41,11 @@ public class ServiceShop {
     private boolean nameFieldAdded;
 
     public VBox getContent() {
+
+        for (int i = 0; i < serviceTest.size(); i++) {
+            Service service = serviceTest.get(i);
+            services[i] = service.getService();
+        }
 
         // Initialize the layout
         layout = new VBox(10);
@@ -79,8 +84,6 @@ public class ServiceShop {
         // Initialize the CIN field
         cinField = new TextField();
         cinField.setPromptText("Enter CIN");
-
-
 
 
         // Initialize the name field
@@ -151,9 +154,11 @@ public class ServiceShop {
             return;
         }
 
-        if (clientData.containsKey(cin)) {
+        boolean verificationClient = clientController.verifyExistance(cin);
+
+        if (verificationClient) {
             // CIN already exists in data, no need to enter name
-            String clientName = clientData.get(cin);
+            String clientName = clientController.getClient(cin);
             showServiceRegistration(clientName);
             displaySelectedServices(clientName); // Display selected services
 
