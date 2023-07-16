@@ -9,13 +9,15 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.time.LocalDate;
 import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Map;
 
 public class EntretienController {
-    public void createEntretien (String numEntretien ,String numService, String immatriculation, String numClient, LocalDate dateEntretien, Long numFacture) {
+    public void createEntretien(String numEntretien, String numService, String immatriculation, String numClient, LocalDate dateEntretien, Long numFacture) {
         try (Connection connection = Connexion.getConnection()) {
             String query = "INSERT INTO entretien ( numEntretien, numService, immatriculation ,numClient, numFacture, dateEntretien) VALUES (?, ?, ?, ?, ?, ?)";
             PreparedStatement statement = connection.prepareStatement(query);
-            statement.setString( 1, numEntretien);
+            statement.setString(1, numEntretien);
             statement.setString(2, numService);
             statement.setString(3, immatriculation);
             statement.setString(4, numClient);
@@ -26,6 +28,7 @@ public class EntretienController {
             e.printStackTrace();
         }
     }
+
     //Lire
     public ArrayList readEntretien() {
         try (Connection connection = Connexion.getConnection()) {
@@ -51,8 +54,9 @@ public class EntretienController {
         }
         return null;
     }
+
     //Mise à jour
-    public void updateEntretien(String numEntretien ,String numService, String immatriculation, String numClient, LocalDate dateEntretien, Long numFacture) {
+    public void updateEntretien(String numEntretien, String numService, String immatriculation, String numClient, LocalDate dateEntretien, Long numFacture) {
         try (Connection connection = Connexion.getConnection()) {
             String query = "UPDATE entretien SET numService = ?, immatriculation = ?, numClient = ?, numFacture = ?, dateEntretien=? WHERE numEntretien = ?";
             PreparedStatement statement = connection.prepareStatement(query);
@@ -67,6 +71,7 @@ public class EntretienController {
             e.printStackTrace();
         }
     }
+
     //Suppression
     public void deleteEntretien(String numEntr) {
         try (Connection connection = Connexion.getConnection()) {
@@ -79,4 +84,25 @@ public class EntretienController {
         }
     }
 
+    public Map<String, Long> getFacture(int numFacture) {
+        try (Connection connection = Connexion.getConnection()) {
+            String query = "SELECT service.service, service.prix FROM service, entretien WHERE (service.numService = entretien.numService) AND numFacture = ?  ";
+            PreparedStatement statement = connection.prepareStatement(query);
+            statement.setInt(1, numFacture);
+            ResultSet resultSet = statement.executeQuery();
+
+            Map<String, Long> listeEntretiens = new HashMap<>();
+
+            while (resultSet.next()) {
+                String nomService = resultSet.getString("service");
+                Long prix = resultSet.getLong("prix");
+                listeEntretiens.put(nomService, prix);
+            }
+            return listeEntretiens;
+
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        return null;
+    }
 }

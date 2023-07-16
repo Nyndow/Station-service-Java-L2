@@ -27,7 +27,6 @@ public class ServiceShop {
     private ClientController clientController = new ClientController();
     private ArrayList<Service> serviceTest = serviceController.readService();
     private String[] services = new String[serviceTest.size()];
-    //private ObservableList<Service> serviceList = FXCollections.observableArrayList(serviceTest);
     private VBox layout;
 
     private StackPane serviceDisplayPane;
