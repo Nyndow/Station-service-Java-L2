@@ -11,9 +11,9 @@ import java.util.ArrayList;
 
 public class ProduitController {
     public void createProduit( String numProduit, String design , Long stock,Long prix) {
-        try (Connection connection = Connexion.getConnection()) {
-            String query = "INSERT INTO produit ( numProduit, design, stock, prix) VALUES (?, ?, ?, ?)";
-            PreparedStatement statement = connection.prepareStatement(query);
+        String query = "INSERT INTO produit ( numProduit, design, stock, prix) VALUES (?, ?, ?, ?)";
+        try (Connection connection = Connexion.getConnection();
+             PreparedStatement statement = connection.prepareStatement(query)) {
             statement.setString(1, numProduit);
             statement.setString(2, design);
             statement.setLong(3, stock);
@@ -27,10 +27,10 @@ public class ProduitController {
     }
     //Lire
     public ArrayList<Produit> readProduit() {
-        try (Connection connection = Connexion.getConnection()) {
-            String query = "SELECT  * FROM produit";
-            PreparedStatement statement = connection.prepareStatement(query);
-            ResultSet resultSet = statement.executeQuery();
+        String query = "SELECT  * FROM produit";
+        try (Connection connection = Connexion.getConnection();
+             PreparedStatement statement = connection.prepareStatement(query);
+             ResultSet resultSet = statement.executeQuery()) {
 
             ArrayList<Produit> produitList = new ArrayList<>();
 
@@ -51,9 +51,9 @@ public class ProduitController {
     }
     //Mise à jour
     public void updateProduit(String design, Long stock,Long prix, String numProduit) {
-        try (Connection connection = Connexion.getConnection()) {
-            String query = "UPDATE produit SET design = ?, stock = ?, prix = ? WHERE numProduit = ?";
-            PreparedStatement statement = connection.prepareStatement(query);
+        String query = "UPDATE produit SET design = ?, stock = ?, prix = ? WHERE numProduit = ?";
+        try (Connection connection = Connexion.getConnection();
+             PreparedStatement statement = connection.prepareStatement(query)) {
             statement.setString(1, design);
             statement.setLong(2, stock);
             statement.setLong(3, prix);
@@ -67,9 +67,9 @@ public class ProduitController {
     }
     //Suppression
     public void deleteProduit(String numProduit) {
-        try (Connection connection = Connexion.getConnection()) {
-            String query = "DELETE FROM produit WHERE numProduit = ?";
-            PreparedStatement statement = connection.prepareStatement(query);
+        String query = "DELETE FROM produit WHERE numProduit = ?";
+        try (Connection connection = Connexion.getConnection();
+             PreparedStatement statement = connection.prepareStatement(query)) {
             statement.setString(1, numProduit);
             statement.executeUpdate();
         } catch (SQLException e) {
@@ -78,10 +78,10 @@ public class ProduitController {
     }
 
     public ArrayList<Produit> Signal() {
-        try (Connection connection = Connexion.getConnection()) {
-            String query = "SELECT * FROM produit WHERE stock < 10";
-            PreparedStatement statement = connection.prepareStatement(query);
-            ResultSet resultSet = statement.executeQuery();
+        String query = "SELECT * FROM produit WHERE stock < 10";
+        try (Connection connection = Connexion.getConnection();
+             PreparedStatement statement = connection.prepareStatement(query);
+             ResultSet resultSet = statement.executeQuery()) {
 
             ArrayList<Produit> produits10 = new ArrayList<>();
             while (resultSet.next()) {

@@ -11,13 +11,14 @@ public class automaID {
     {
         try (Connection connection = Connexion.getConnection()) {
             String query = "SELECT MAX(CAST(SUBSTRING(" + columnName + ", 2) AS UNSIGNED)) AS max_numeric_value FROM " +tableName;
-            PreparedStatement statement = connection.prepareStatement(query);
-            ResultSet resultSet = statement.executeQuery();
+            try (PreparedStatement statement = connection.prepareStatement(query);
+                 ResultSet resultSet = statement.executeQuery()) {
 
-             if(resultSet.next()) {
-                int max = resultSet.getInt("max_numeric_value");
-                max = max +1;
-                return avant+(Integer.toString(max));
+                if (resultSet.next()) {
+                    int max = resultSet.getInt("max_numeric_value");
+                    max = max + 1;
+                    return avant + Integer.toString(max);
+                }
             }
         } catch (SQLException e) {
             e.printStackTrace();

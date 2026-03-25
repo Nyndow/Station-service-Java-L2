@@ -12,9 +12,9 @@ import java.util.ArrayList;
 public class ClientController {
 
     public void createClient( String numClient, String nomClient) {
-        try (Connection connection = Connexion.getConnection()) {
-            String query = "INSERT INTO client ( numClient, nomClient) VALUES (?, ?)";
-            PreparedStatement statement = connection.prepareStatement(query);
+        String query = "INSERT INTO client ( numClient, nomClient) VALUES (?, ?)";
+        try (Connection connection = Connexion.getConnection();
+             PreparedStatement statement = connection.prepareStatement(query)) {
             statement.setString(1, numClient);
             statement.setString(2, nomClient);
             statement.executeUpdate();
@@ -23,10 +23,10 @@ public class ClientController {
         }
     }
     public ArrayList<Client> readClient() {
-        try (Connection connection = Connexion.getConnection()) {
-            String query = "SELECT  * FROM client";
-            PreparedStatement statement = connection.prepareStatement(query);
-            ResultSet resultSet = statement.executeQuery();
+        String query = "SELECT  * FROM client";
+        try (Connection connection = Connexion.getConnection();
+             PreparedStatement statement = connection.prepareStatement(query);
+             ResultSet resultSet = statement.executeQuery()) {
 
             ArrayList<Client> clientList = new ArrayList<>();
 
@@ -45,14 +45,12 @@ public class ClientController {
     }
 
     public boolean verifyExistance(String numClient) {
-        try (Connection connection = Connexion.getConnection()) {
-            String query = "SELECT  nomClient FROM client WHERE numClient = ? ";
-            PreparedStatement statement = connection.prepareStatement(query);
+        String query = "SELECT  nomClient FROM client WHERE numClient = ? ";
+        try (Connection connection = Connexion.getConnection();
+             PreparedStatement statement = connection.prepareStatement(query)) {
             statement.setString(1, numClient);
-            ResultSet resultSet = statement.executeQuery();
-
-            if (resultSet.next()) {
-                return true;
+            try (ResultSet resultSet = statement.executeQuery()) {
+                return resultSet.next();
             }
         } catch (SQLException e) {
             e.printStackTrace();
@@ -61,15 +59,14 @@ public class ClientController {
     }
 
     public String getClient(String numClient) {
-        try (Connection connection = Connexion.getConnection()) {
-            String query = "SELECT  nomClient FROM client WHERE numClient = ? ";
-            PreparedStatement statement = connection.prepareStatement(query);
+        String query = "SELECT  nomClient FROM client WHERE numClient = ? ";
+        try (Connection connection = Connexion.getConnection();
+             PreparedStatement statement = connection.prepareStatement(query)) {
             statement.setString(1, numClient);
-            ResultSet resultSet = statement.executeQuery();
-
-            if (resultSet.next()) {
-                String nomClient = resultSet.getString("nomClient");
-                return nomClient;
+            try (ResultSet resultSet = statement.executeQuery()) {
+                if (resultSet.next()) {
+                    return resultSet.getString("nomClient");
+                }
             }
         } catch (SQLException e) {
             e.printStackTrace();
@@ -79,9 +76,9 @@ public class ClientController {
 
 
     public void updateClient(String numClient, String nomClient) {
-        try (Connection connection = Connexion.getConnection()) {
-            String query = "UPDATE client SET nomClient = ? WHERE numClient = ?";
-            PreparedStatement statement = connection.prepareStatement(query);
+        String query = "UPDATE client SET nomClient = ? WHERE numClient = ?";
+        try (Connection connection = Connexion.getConnection();
+             PreparedStatement statement = connection.prepareStatement(query)) {
             statement.setString(1, nomClient);
             statement.setString(2, numClient);
             statement.executeUpdate();
@@ -91,21 +88,22 @@ public class ClientController {
     }
 
     public void deleteClient(String numClient) {
-        try (Connection connection = Connexion.getConnection()) {
-            String query = "DELETE FROM client WHERE numClient = ?";
-            PreparedStatement statement = connection.prepareStatement(query);
+        String query = "DELETE FROM client WHERE numClient = ?";
+        try (Connection connection = Connexion.getConnection();
+             PreparedStatement statement = connection.prepareStatement(query)) {
             statement.setString(1, numClient);
             statement.executeUpdate();
         } catch (SQLException e) {
             e.printStackTrace();
         }
     }
+
     public ArrayList<Client> RechercheClient(String nomClient) {
-        try (Connection connection = Connexion.getConnection()) {
-            String query1 = "SELECT * FROM client WHERE numClient LIKE ?";
-            PreparedStatement statement1 = connection.prepareStatement(query1);
+        String query1 = "SELECT * FROM client WHERE numClient LIKE ?";
+        try (Connection connection = Connexion.getConnection();
+             PreparedStatement statement1 = connection.prepareStatement(query1)) {
             statement1.setString(1, "%" + nomClient + "%");
-            ResultSet resultSet = statement1.executeQuery();
+            try (ResultSet resultSet = statement1.executeQuery()) {
 
             ArrayList<Client> clientsTrouve = new ArrayList<>();
 

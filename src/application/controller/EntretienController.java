@@ -12,10 +12,10 @@ import java.util.ArrayList;
 
 public class EntretienController {
     public void createEntretien (String numEntretien ,String numService, String immatriculation, String numClient, LocalDate dateEntretien, Long numFacture) {
-        try (Connection connection = Connexion.getConnection()) {
-            String query = "INSERT INTO entretien ( numEntretien, numService, immatriculation ,numClient, numFacture, dateEntretien) VALUES (?, ?, ?, ?, ?, ?)";
-            PreparedStatement statement = connection.prepareStatement(query);
-            statement.setString( 1, numEntretien);
+        String query = "INSERT INTO entretien ( numEntretien, numService, immatriculation ,numClient, numFacture, dateEntretien) VALUES (?, ?, ?, ?, ?, ?)";
+        try (Connection connection = Connexion.getConnection();
+             PreparedStatement statement = connection.prepareStatement(query)) {
+            statement.setString(1, numEntretien);
             statement.setString(2, numService);
             statement.setString(3, immatriculation);
             statement.setString(4, numClient);
@@ -26,12 +26,13 @@ public class EntretienController {
             e.printStackTrace();
         }
     }
+
     //Lire
     public ArrayList readEntretien() {
-        try (Connection connection = Connexion.getConnection()) {
-            String query = "SELECT * FROM entretien";
-            PreparedStatement statement = connection.prepareStatement(query);
-            ResultSet resultSet = statement.executeQuery();
+        String query = "SELECT * FROM entretien";
+        try (Connection connection = Connexion.getConnection();
+             PreparedStatement statement = connection.prepareStatement(query);
+             ResultSet resultSet = statement.executeQuery()) {
 
             ArrayList<Entretien> entretienList = new ArrayList<>();
             while (resultSet.next()) {
@@ -53,9 +54,9 @@ public class EntretienController {
     }
     //Mise à jour
     public void updateEntretien(String numEntretien ,String numService, String immatriculation, String numClient, LocalDate dateEntretien, Long numFacture) {
-        try (Connection connection = Connexion.getConnection()) {
-            String query = "UPDATE entretien SET numService = ?, immatriculation = ?, numClient = ?, numFacture = ?, dateEntretien=? WHERE numEntretien = ?";
-            PreparedStatement statement = connection.prepareStatement(query);
+        String query = "UPDATE entretien SET numService = ?, immatriculation = ?, numClient = ?, numFacture = ?, dateEntretien=? WHERE numEntretien = ?";
+        try (Connection connection = Connexion.getConnection();
+             PreparedStatement statement = connection.prepareStatement(query)) {
             statement.setString(1, numService);
             statement.setString(2, immatriculation);
             statement.setString(3, numClient);
@@ -69,9 +70,9 @@ public class EntretienController {
     }
     //Suppression
     public void deleteEntretien(String numEntr) {
-        try (Connection connection = Connexion.getConnection()) {
-            String query = "DELETE FROM entretien WHERE numEntretien = ?";
-            PreparedStatement statement = connection.prepareStatement(query);
+        String query = "DELETE FROM entretien WHERE numEntretien = ?";
+        try (Connection connection = Connexion.getConnection();
+             PreparedStatement statement = connection.prepareStatement(query)) {
             statement.setString(1, numEntr);
             statement.executeUpdate();
         } catch (SQLException e) {

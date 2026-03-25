@@ -9,13 +9,14 @@ public class lastNumFacture {
     public static Long lastFacture()
     {
         try (Connection connection = Connexion.getConnection()) {
-            String query = "SELECT MAX(numFacture) from entretien";
-            PreparedStatement statement = connection.prepareStatement(query);
-            ResultSet resultSet = statement.executeQuery();
+            String query = "SELECT MAX(numFacture) AS max_numeric_value FROM entretien";
+            try (PreparedStatement statement = connection.prepareStatement(query);
+                 ResultSet resultSet = statement.executeQuery()) {
 
-            if(resultSet.next()) {
-                Long lastNumFacture = resultSet.getLong("max_numeric_value");
-                return lastNumFacture;
+                if (resultSet.next()) {
+                    Long lastNumFacture = resultSet.getLong("max_numeric_value");
+                    return lastNumFacture;
+                }
             }
         } catch (SQLException e) {
             e.printStackTrace();

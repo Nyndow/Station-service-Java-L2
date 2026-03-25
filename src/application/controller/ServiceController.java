@@ -11,9 +11,9 @@ import java.util.ArrayList;
 
 public class ServiceController {
     public void createService( String numService, String service, Long prix) {
-        try (Connection connection = Connexion.getConnection()) {
-            String query = "INSERT INTO service (numService, service, prix) VALUES (?, ?, ?)";
-            PreparedStatement statement = connection.prepareStatement(query);
+        String query = "INSERT INTO service (numService, service, prix) VALUES (?, ?, ?)";
+        try (Connection connection = Connexion.getConnection();
+             PreparedStatement statement = connection.prepareStatement(query)) {
             statement.setString(1, numService);
             statement.setString(2, service);
             statement.setLong(3, prix);
@@ -25,10 +25,10 @@ public class ServiceController {
     }
     //Lire
     public ArrayList<Service> readService() {
-        try (Connection connection = Connexion.getConnection()) {
-            String query = "SELECT * FROM service ";
-            PreparedStatement statement = connection.prepareStatement(query);
-            ResultSet resultSet = statement.executeQuery();
+        String query = "SELECT * FROM service ";
+        try (Connection connection = Connexion.getConnection();
+             PreparedStatement statement = connection.prepareStatement(query);
+             ResultSet resultSet = statement.executeQuery()) {
 
             ArrayList<Service> serviceList = new ArrayList<>();
             while (resultSet.next()) {
@@ -39,7 +39,7 @@ public class ServiceController {
                 Service service = new Service(numServ, serviceName, prix);
                 serviceList.add(service);
             }
-            return  serviceList;
+            return serviceList;
         } catch (SQLException e) {
             e.printStackTrace();
         }
@@ -47,9 +47,9 @@ public class ServiceController {
     }
     //Mise à jour
     public void updateService( String service, Long prix, String numServ) {
-        try (Connection connection = Connexion.getConnection()) {
-            String query = "UPDATE service SET service = ?, prix = ? WHERE numService = ?";
-            PreparedStatement statement = connection.prepareStatement(query);
+        String query = "UPDATE service SET service = ?, prix = ? WHERE numService = ?";
+        try (Connection connection = Connexion.getConnection();
+             PreparedStatement statement = connection.prepareStatement(query)) {
             statement.setString(1, service);
             statement.setLong(2, prix);
             statement.setString(3, numServ);
@@ -60,9 +60,9 @@ public class ServiceController {
     }
     //Suppression
     public void deleteService(String numServ) {
-        try (Connection connection = Connexion.getConnection()) {
-            String query = "DELETE FROM service WHERE numService = ?";
-            PreparedStatement statement = connection.prepareStatement(query);
+        String query = "DELETE FROM service WHERE numService = ?";
+        try (Connection connection = Connexion.getConnection();
+             PreparedStatement statement = connection.prepareStatement(query)) {
             statement.setString(1, numServ);
             statement.executeUpdate();
         } catch (SQLException e) {

@@ -12,9 +12,9 @@ import java.util.ArrayList;
 
 public class AchatController {
     public void createAchat ( String numAchat, String numProduit, String numClient , Long nbrLitre, LocalDate dateAchat) {
-        try (Connection connection = Connexion.getConnection()) {
-            String query = "INSERT INTO achat ( numAchat, numProduit ,numClient, nbrLitre,dateAchat) VALUES (?, ?, ?, ?,?)";
-            PreparedStatement statement = connection.prepareStatement(query);
+        String query = "INSERT INTO achat ( numAchat, numProduit ,numClient, nbrLitre,dateAchat) VALUES (?, ?, ?, ?,?)";
+        try (Connection connection = Connexion.getConnection();
+             PreparedStatement statement = connection.prepareStatement(query)) {
             statement.setString(1, numAchat);
             statement.setString(2, numProduit);
             statement.setString(3, numClient);
@@ -29,10 +29,10 @@ public class AchatController {
     }
     //Lire
     public ArrayList<Achat> readAchat() {
-        try (Connection connection = Connexion.getConnection()) {
-            String query = "SELECT * FROM achat";
-            PreparedStatement statement = connection.prepareStatement(query);
-            ResultSet resultSet = statement.executeQuery();
+        String query = "SELECT * FROM achat";
+        try (Connection connection = Connexion.getConnection();
+             PreparedStatement statement = connection.prepareStatement(query);
+             ResultSet resultSet = statement.executeQuery()) {
 
             ArrayList<Achat> achatList = new ArrayList<>();
 
@@ -55,9 +55,9 @@ public class AchatController {
     }
     //Mise à jour
     public void updateAchat(String numAchat, String numProduit, String numClient, Long nbrLitre, LocalDate dateAchat) {
-        try (Connection connection = Connexion.getConnection()) {
-            String query = "UPDATE achat SET numProduit = ?, numClient = ?, nbrLitre = ?, dateAchat=? WHERE numAchat = ?";
-            PreparedStatement statement = connection.prepareStatement(query);
+        String query = "UPDATE achat SET numProduit = ?, numClient = ?, nbrLitre = ?, dateAchat=? WHERE numAchat = ?";
+        try (Connection connection = Connexion.getConnection();
+             PreparedStatement statement = connection.prepareStatement(query)) {
             statement.setString(1, numProduit);
             statement.setString(2, numClient);
             statement.setLong(3, nbrLitre);
@@ -70,9 +70,9 @@ public class AchatController {
     }
     //Suppression
     public void deleteAchat(String numAchat) {
-        try (Connection connection = Connexion.getConnection()) {
-            String query = "DELETE FROM achat WHERE numAchat = ?";
-            PreparedStatement statement = connection.prepareStatement(query);
+        String query = "DELETE FROM achat WHERE numAchat = ?";
+        try (Connection connection = Connexion.getConnection();
+             PreparedStatement statement = connection.prepareStatement(query)) {
             statement.setString(1, numAchat);
             statement.executeUpdate();
         } catch (SQLException e) {

@@ -12,9 +12,9 @@ import java.util.ArrayList;
 
 public class EntreeController {
     public void createEntree( String numEntree, String numProduit , Long stockEntree, LocalDate dateEntree) {
-        try (Connection connection = Connexion.getConnection()) {
-            String query1 = "INSERT INTO entree ( numEntree ,numProduit, stockEntree,dateEntree) VALUES ( ?,?, ?, ?)";
-            PreparedStatement statement1 = connection.prepareStatement(query1);
+        String query1 = "INSERT INTO entree ( numEntree ,numProduit, stockEntree,dateEntree) VALUES ( ?,?, ?, ?)";
+        try (Connection connection = Connexion.getConnection();
+             PreparedStatement statement1 = connection.prepareStatement(query1)) {
             statement1.setString(1, numEntree);
             statement1.setString(2, numProduit);
             statement1.setLong(3, stockEntree);
@@ -27,10 +27,10 @@ public class EntreeController {
     }
     //Lire
     public ArrayList<Entree> readEntree() {
-        try (Connection connection = Connexion.getConnection()) {
-            String query = "SELECT * FROM entree";
-            PreparedStatement statement = connection.prepareStatement(query);
-            ResultSet resultSet = statement.executeQuery();
+        String query = "SELECT * FROM entree";
+        try (Connection connection = Connexion.getConnection();
+             PreparedStatement statement = connection.prepareStatement(query);
+             ResultSet resultSet = statement.executeQuery()) {
 
             ArrayList<Entree> entreeList = new ArrayList<>();
             while (resultSet.next()) {
@@ -51,9 +51,9 @@ public class EntreeController {
     }
     //Mise à jour
     public void updateEntree(String numProduit, Long stockEntree, LocalDate dateEntree, String numEntree) {
-        try (Connection connection = Connexion.getConnection()) {
-            String query = "UPDATE entree SET numProduit = ?, stockEntree = ?, dateEntree = ? WHERE numEntree = ?";
-            PreparedStatement statement = connection.prepareStatement(query);
+        String query = "UPDATE entree SET numProduit = ?, stockEntree = ?, dateEntree = ? WHERE numEntree = ?";
+        try (Connection connection = Connexion.getConnection();
+             PreparedStatement statement = connection.prepareStatement(query)) {
             statement.setString(1, numProduit);
             statement.setLong(2, stockEntree);
             statement.setDate(3, java.sql.Date.valueOf(dateEntree));
@@ -65,9 +65,9 @@ public class EntreeController {
     }
     //Suppression
     public void deleteEntree(String numEntree) {
-        try (Connection connection = Connexion.getConnection()) {
-            String query = "DELETE FROM entree WHERE numEntree = ?";
-            PreparedStatement statement = connection.prepareStatement(query);
+        String query = "DELETE FROM entree WHERE numEntree = ?";
+        try (Connection connection = Connexion.getConnection();
+             PreparedStatement statement = connection.prepareStatement(query)) {
             statement.setString(1, numEntree);
             statement.executeUpdate();
         } catch (SQLException e) {
