@@ -22,3 +22,53 @@ The application provides a modern, interactive GUI for everyday operations in a 
   Built with JavaFX for a modern GUI experience.
 
 ---
+
+## Prerequisites
+- Java 11 or higher
+- Maven 3.6+
+- MySQL 8.0+
+- JavaFX (included in dependencies)
+
+## Setup
+1. Clone the repository:
+   ```bash
+   git clone <repository-url>
+   cd station-service-java-l2
+   ```
+
+2. Configure the database:
+   - Create a MySQL database named `station`
+   - Update `src/main/resources/config.properties` with your database credentials
+
+3. Build the project:
+   ```bash
+   mvn clean compile
+   ```
+
+4. Run the application:
+   ```bash
+   mvn javafx:run
+   ```
+
+## Project Structure
+- `src/main/java/application/` - Main application code
+  - `controller/` - Controllers for handling business logic
+  - `model/` - Data models
+  - `service/` - Utility services
+  - `view/` - JavaFX views
+- `src/main/resources/` - Configuration files
+
+## Maintainability Improvements
+- Added Maven build system
+- Extracted SQL queries to constants
+- Improved error handling
+- Added JavaDoc documentation
+- Configurable database settings
+- Consistent code formatting
+
+---
+
+## Contributing
+1. Follow the existing code style
+2. Add tests for new features
+3. Update documentation as needed
